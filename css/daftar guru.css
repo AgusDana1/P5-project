@@ -1,0 +1,130 @@
+@import url("common.css");
+
+body {
+	position: relative;
+	min-height: 100vh;
+	background-image: url(../public/images/berita/skensagedung2\ 1.png);
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	background-repeat: no-repeat;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(7, 71, 161, 0.42) 0%,
+		rgba(10, 25, 60, 0.68) 100%
+	);
+	backdrop-filter: blur(7px);
+	z-index: -1;
+}
+
+.kontainer {
+	max-width: 960px;
+	width: calc(100% - 4rem);
+	margin: 4.5rem auto 6rem;
+	background-color: rgba(255, 255, 255, 0.94);
+	padding: 3.5rem;
+	border-radius: 2rem;
+	box-shadow: 0 20px 50px rgba(7, 71, 161, 0.25);
+	border: 1px solid rgba(144, 203, 249, 0.5);
+	animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kontainer h1 {
+	text-align: center;
+	font-size: clamp(2.4rem, 3.5vw, 3.2rem);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.15rem;
+	margin-bottom: 3rem;
+	color: var(--warna-kelima);
+	position: relative;
+	padding-bottom: 1.2rem;
+}
+
+.kontainer h1::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 70px;
+	height: 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--warna-pertama), var(--warna-kelima));
+}
+
+.guru-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 2.2rem;
+}
+
+.kartu-guru {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+	padding: 2.2rem;
+	border-radius: 1.5rem;
+	background-color: var(--warna-keempat);
+	border: 1.5px solid var(--warna-ketiga);
+	box-shadow: 0 6px 20px rgba(7, 71, 161, 0.06);
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.35s ease,
+		border-color 0.35s ease;
+}
+
+.kartu-guru:hover {
+	transform: translateY(-6px);
+	border-color: var(--warna-pertama);
+	box-shadow: 0 16px 32px rgba(65, 167, 245, 0.25);
+}
+
+.kartu-guru img {
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+	border: 3px solid var(--warna-pertama);
+	box-shadow: 0 4px 12px rgba(65, 167, 245, 0.25);
+	transition: transform 0.35s ease;
+}
+
+.kartu-guru:hover img {
+	transform: scale(1.07);
+}
+
+.info-guru p {
+	margin: 0.4rem 0;
+	color: #475569;
+	font-size: 1.38rem;
+	line-height: 1.55;
+}
+
+.info-guru p:first-child {
+	font-weight: 700;
+	font-size: 1.55rem;
+	color: var(--warna-kelima);
+	margin-bottom: 0.6rem;
+}
+
+@media (max-width: 780px) {
+	.kontainer {
+		padding: 2.4rem 1.8rem;
+	}
+
+	.guru-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.kartu-guru {
+		flex-direction: column;
+		text-align: center;
+	}
+}

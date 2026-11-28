@@ -1,0 +1,158 @@
+@import url("common.css");
+
+body {
+	background-color: #f0f0f0;
+}
+
+.kelas-header {
+	max-width: 1200px;
+	width: 100%;
+	margin: 3.5rem auto 0;
+	padding: 0 2.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.container-btn {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+.back-btn a,
+.next-btn a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8rem;
+	padding: 1rem 1.8rem;
+	border-radius: 999px;
+	background-color: var(--warna-keempat);
+	color: var(--warna-kelima);
+	border: 1.5px solid var(--warna-ketiga);
+	font-size: 1.5rem;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: 0 4px 12px rgba(7, 71, 161, 0.08);
+	transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back-btn a:hover,
+.next-btn a:hover {
+	background-color: var(--warna-pertama);
+	color: var(--warna-keempat);
+	border-color: var(--warna-pertama);
+	box-shadow: 0 8px 20px rgba(65, 167, 245, 0.3);
+}
+
+.back-btn a:hover {
+	transform: translateX(-4px);
+}
+
+.next-btn a:hover {
+	transform: translateX(4px);
+}
+
+.kelas-title-bar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1.5rem;
+	padding: 2rem 2.5rem;
+	background-color: var(--warna-keempat);
+	border-radius: 1.6rem;
+	border-left: 5px solid var(--warna-pertama);
+	box-shadow: 0 6px 20px rgba(7, 71, 161, 0.06);
+}
+
+.kelas-title-bar h1 {
+	font-size: clamp(2.2rem, 3vw, 2.8rem);
+	font-weight: 700;
+	color: var(--warna-kelima);
+}
+
+.search-box {
+	position: relative;
+	flex: 0 1 320px;
+	width: 100%;
+}
+
+.search-box i {
+	position: absolute;
+	left: 1.4rem;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 1.5rem;
+	color: var(--warna-pertama);
+}
+
+.search-box input {
+	width: 100%;
+	padding: 1rem 1.4rem 1rem 3.8rem;
+	border-radius: 999px;
+	border: 1.5px solid var(--warna-ketiga);
+	font-size: 1.4rem;
+	outline: none;
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-box input:focus {
+	border-color: var(--warna-pertama);
+	box-shadow: 0 0 0 4px rgba(65, 167, 245, 0.18);
+}
+
+/* Student Cards Grid */
+.container {
+	max-width: 1200px;
+	width: 100%;
+	margin: 2.5rem auto 5rem;
+	padding: 0 2.5rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 1.8rem;
+}
+
+.kelas {
+	width: 100%;
+	padding: 1.8rem 2rem;
+	background-color: var(--warna-keempat);
+	border-radius: 1.4rem;
+	box-shadow: 0 4px 14px rgba(7, 71, 161, 0.06);
+	border: 1.5px solid rgba(144, 203, 249, 0.5);
+	border-left: 4px solid var(--warna-pertama);
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.3s ease,
+		border-color 0.3s ease;
+}
+
+.kelas:hover {
+	transform: translateY(-6px);
+	border-color: var(--warna-pertama);
+	box-shadow: 0 14px 28px rgba(65, 167, 245, 0.2);
+}
+
+.kelas p {
+	padding: 0.35rem 0;
+	font-size: 1.42rem;
+	color: #334155;
+	line-height: 1.5;
+}
+
+.kelas p span {
+	color: var(--warna-kelima);
+	font-weight: 600;
+}
+
+@media (max-width: 600px) {
+	.kelas-header,
+	.container {
+		padding: 0 1.6rem;
+	}
+
+	.container {
+		grid-template-columns: 1fr;
+	}
+}

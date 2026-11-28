@@ -1,0 +1,381 @@
+/* Shared Modern Base Styles (Navbar, Footer, Animations, Utilities) */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+	--warna-pertama: #41a7f5;
+	--warna-kedua: #64b7f6;
+	--warna-ketiga: #90cbf9;
+	--warna-keempat: #fff;
+	--warna-kelima: #0747a1;
+	font-size: 10px;
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	font-family: "Poppins", sans-serif;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	overflow-x: hidden;
+}
+
+/* ==================== NAVBAR ==================== */
+body nav {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	width: 100%;
+	background: linear-gradient(135deg, var(--warna-pertama) 0%, var(--warna-kedua) 100%);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.2rem 3rem;
+	box-shadow: 0 4px 20px rgba(7, 71, 161, 0.18);
+	transition: box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+nav #logo {
+	width: 25%;
+	display: flex;
+	align-items: center;
+}
+
+nav #logo img {
+	width: 58px;
+	height: auto;
+	transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+	filter: drop-shadow(0 2px 6px rgba(7, 71, 161, 0.2));
+}
+
+nav #logo img:hover {
+	transform: scale(1.08) rotate(-3deg);
+}
+
+nav #linking {
+	width: 45%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 3.5rem;
+}
+
+nav #linking .linking-menu {
+	transition: color 0.3s ease, transform 0.3s ease;
+	position: relative;
+	display: block;
+	font-size: 1.6rem;
+	font-weight: 500;
+	padding: 0.8rem 1.2rem;
+	text-decoration: none;
+	color: var(--warna-kelima);
+}
+
+nav #linking .linking-menu div {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+
+nav #linking .linking-menu div::after {
+	position: absolute;
+	content: "";
+	width: 0%;
+	height: 0.35rem;
+	border-radius: 20px;
+	background-color: var(--warna-keempat);
+	left: 50%;
+	bottom: 0;
+	transform: translateX(-50%);
+	transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+nav #linking .linking-menu:hover,
+nav #linking .linking-menu.active {
+	color: var(--warna-keempat);
+	transform: translateY(-2px);
+}
+
+nav #linking .linking-menu:hover div::after,
+nav #linking .linking-menu.active div::after {
+	width: 85%;
+}
+
+/* Auth / Logout buttons */
+nav #reg-and-log,
+nav #reg-and-log1 {
+	width: 25%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 1.2rem;
+}
+
+nav #reg-and-log .btn-reg,
+nav #reg-and-log1 .btn-reg {
+	padding: 0.9rem 2rem;
+	border-radius: 999px;
+	font-size: 1.4rem;
+	font-weight: 600;
+	white-space: nowrap;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.8rem;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+nav #reg-and-log #btn1,
+nav #reg-and-log1 #btn1 {
+	border: 2px solid var(--warna-kelima);
+	color: var(--warna-keempat);
+	background-color: var(--warna-kelima);
+}
+
+nav #reg-and-log #btn1:hover,
+nav #reg-and-log1 #btn1:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(7, 71, 161, 0.3);
+}
+
+nav #reg-and-log #btn2,
+nav #reg-and-log1 #btn2,
+nav #reg-and-log .btn-logout,
+nav #reg-and-log1 .btn-logout {
+	border: 2px solid var(--warna-keempat);
+	color: var(--warna-kelima);
+	background-color: var(--warna-keempat);
+}
+
+nav #reg-and-log #btn2:hover,
+nav #reg-and-log1 #btn2:hover,
+nav #reg-and-log .btn-logout:hover,
+nav #reg-and-log1 .btn-logout:hover {
+	background-color: var(--warna-kelima);
+	color: var(--warna-keempat);
+	border-color: var(--warna-kelima);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(7, 71, 161, 0.28);
+}
+
+/* Mobile Hamburger Menu */
+nav #menu-res {
+	position: relative;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: var(--warna-kelima);
+	padding: 0.6rem;
+	border-radius: 0.8rem;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+nav #menu-res:hover {
+	background-color: rgba(255, 255, 255, 0.25);
+	color: var(--warna-keempat);
+}
+
+nav #menu-res .menu {
+	width: 28px;
+	height: 28px;
+}
+
+nav #menu-res #linking-res {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	z-index: 1001;
+	top: calc(100% + 1rem);
+	right: 0;
+	width: 24rem;
+	background-color: var(--warna-keempat);
+	border: 1px solid var(--warna-ketiga);
+	border-radius: 1.2rem;
+	box-shadow: 0 14px 35px rgba(7, 71, 161, 0.22);
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-10px) scale(0.97);
+	transform-origin: top right;
+	transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+nav #menu-res.open #linking-res {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0) scale(1);
+}
+
+nav #menu-res #linking-res a {
+	padding: 1.5rem 2rem;
+	font-size: 1.5rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition: all 0.25s ease;
+	color: var(--warna-kelima);
+	border-bottom: 1px solid rgba(144, 203, 249, 0.35);
+}
+
+nav #menu-res #linking-res a:hover {
+	background-color: var(--warna-pertama);
+	color: var(--warna-keempat);
+	padding-left: 2.6rem;
+}
+
+nav #menu-res #linking-res a div {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+nav #menu-res #linking-res #reg-and-log {
+	width: 100%;
+	padding: 1.4rem 1.8rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+}
+
+nav #menu-res #linking-res #reg-and-log button {
+	width: 100%;
+	padding: 1rem;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+	width: 100%;
+	background-color: var(--warna-kelima);
+	color: var(--warna-keempat);
+	padding: 4.5rem 3rem 2.5rem;
+	margin-top: auto;
+}
+
+footer #wrapper-all {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 3.5rem;
+	list-style: none;
+	padding-bottom: 3rem;
+	border-bottom: 1px solid rgba(144, 203, 249, 0.25);
+}
+
+footer .data {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1rem;
+	font-size: 1.4rem;
+	text-align: left;
+}
+
+footer .data h3 {
+	font-size: 1.7rem;
+	font-weight: 600;
+	color: var(--warna-ketiga);
+	margin-bottom: 0.4rem;
+}
+
+footer .data p {
+	line-height: 1.7;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+footer .wrapper-data {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.8rem;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+footer .wrapper-data li {
+	margin: 0;
+}
+
+footer a {
+	color: rgba(255, 255, 255, 0.9);
+	text-decoration: none;
+	transition: color 0.25s ease, transform 0.25s ease;
+	display: inline-block;
+}
+
+footer a:hover {
+	color: var(--warna-ketiga);
+	transform: translateX(4px);
+}
+
+footer .copyright {
+	max-width: 1200px;
+	margin: 2rem auto 0;
+	display: flex;
+	justify-content: center;
+	font-size: 1.35rem;
+	color: rgba(255, 255, 255, 0.75);
+	text-align: center;
+}
+
+/* ==================== ANIMATIONS & REVEAL ==================== */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.revealed {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1050px) {
+	nav #linking,
+	nav #reg-and-log1 {
+		display: none;
+	}
+
+	nav #menu-res {
+		display: flex;
+	}
+}
+
+@media (max-width: 768px) {
+	body nav {
+		padding: 1.2rem 1.8rem;
+	}
+
+	footer {
+		padding: 3.5rem 2rem 2rem;
+	}
+
+	footer #wrapper-all {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+}

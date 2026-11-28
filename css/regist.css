@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+	--warna-pertama: #41a7f5;
+	--warna-kedua: #64b7f6;
+	--warna-ketiga: #90cbf9;
+	--warna-keempat: #fff;
+	--warna-kelima: #061750;
+	font-size: 10px;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Poppins", sans-serif;
+}
+
+.latar-belakang {
+	position: relative;
+	background: url(../public/images/kegiatan/WhatsApp\ Image\ 2024-11-12\ at\ 17.08.36_6917c402.jpg) no-repeat center center;
+	background-size: cover;
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 2.5rem;
+}
+
+.latar-belakang::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, rgba(6, 23, 80, 0.58), rgba(0, 0, 0, 0.68));
+	backdrop-filter: blur(5px);
+}
+
+.form-container {
+	position: relative;
+	z-index: 1;
+	background-color: var(--warna-kelima);
+	width: min(100%, 440px);
+	padding: 3.6rem 3.2rem;
+	text-align: center;
+	color: var(--warna-keempat);
+	border-radius: 2rem;
+	border: 1px solid rgba(144, 203, 249, 0.35);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+	animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEntrance {
+	from {
+		opacity: 0;
+		transform: translateY(28px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.logo {
+	width: 84px;
+	height: auto;
+	margin: 0 auto 1.4rem;
+	display: block;
+	filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+	transition: transform 0.35s ease;
+}
+
+.logo:hover {
+	transform: scale(1.08);
+}
+
+.judul {
+	font-size: 2.6rem;
+	font-weight: 700;
+	margin-bottom: 0.6rem;
+}
+
+.sub-judul {
+	font-size: 1.4rem;
+	color: rgba(255, 255, 255, 0.82);
+	margin-bottom: 2.4rem;
+}
+
+.form-registrasi {
+	display: flex;
+	flex-direction: column;
+	gap: 1.4rem;
+}
+
+.input {
+	width: 100%;
+	padding: 1.2rem 1.5rem;
+	border: 2px solid transparent;
+	border-radius: 1rem;
+	font-size: 1.45rem;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.input:focus {
+	outline: none;
+	border-color: var(--warna-pertama);
+	box-shadow: 0 0 0 4px rgba(100, 183, 246, 0.35);
+	transform: translateY(-1px);
+}
+
+#wrapper-submit {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	margin-top: 1rem;
+}
+
+.tombol {
+	display: block;
+	width: 100%;
+	padding: 1.3rem;
+	border: none;
+	border-radius: 1rem;
+	color: var(--warna-kelima);
+	font-size: 1.65rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: transform 0.25s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tombol-register {
+	background-color: #bbdffb;
+}
+
+.tombol-register:hover {
+	background-color: var(--warna-pertama);
+	color: var(--warna-keempat);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(65, 167, 245, 0.38);
+}
+
+.teks-bawah {
+	font-size: 1.35rem;
+	text-align: center;
+	color: rgba(255, 255, 255, 0.88);
+	margin-top: 2rem;
+}
+
+.teks-bawah a {
+	color: var(--warna-ketiga);
+	font-weight: 600;
+	text-decoration: none;
+	margin-left: 0.4rem;
+	transition: color 0.25s ease;
+}
+
+.teks-bawah a:hover {
+	color: var(--warna-keempat);
+	text-decoration: underline;
+}

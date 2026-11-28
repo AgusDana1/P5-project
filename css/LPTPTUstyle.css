@@ -1,0 +1,631 @@
+@import url("common.css");
+
+/* ==================== HERO / HEADER SLIDER ==================== */
+body #content {
+	width: 100%;
+	flex: 1;
+}
+
+body header {
+	position: relative;
+	width: 100%;
+	min-height: 76vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6rem 3rem;
+	z-index: 0;
+	overflow: hidden;
+	background-color: var(--warna-kelima);
+}
+
+body #content #slider {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	overflow: hidden;
+}
+
+body #content #slider #sliders {
+	display: flex;
+	width: 500%;
+	height: 100%;
+	animation: heroSlide 28s infinite ease-in-out;
+}
+
+body #content #slider #sliders > div {
+	position: relative;
+	width: 20%;
+	height: 100%;
+	flex-shrink: 0;
+}
+
+body #content #slider #sliders > div img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1.03);
+}
+
+body #content #slider #sliders > div .opc {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(7, 71, 161, 0.52) 0%,
+		rgba(0, 0, 0, 0.72) 100%
+	);
+}
+
+@keyframes heroSlide {
+	0%, 16% {
+		transform: translateX(0%);
+	}
+	20%, 36% {
+		transform: translateX(-20%);
+	}
+	40%, 56% {
+		transform: translateX(-40%);
+	}
+	60%, 76% {
+		transform: translateX(-60%);
+	}
+	80%, 96% {
+		transform: translateX(-80%);
+	}
+	100% {
+		transform: translateX(0%);
+	}
+}
+
+/* Hero Description */
+body #content #desc {
+	max-width: 820px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	color: var(--warna-keempat);
+	gap: 1.8rem;
+	z-index: 1;
+	animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body #content #desc div {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+body #content #desc img {
+	width: 120px;
+	height: auto;
+	filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+	transition: transform 0.4s ease;
+}
+
+body #content #desc img:hover {
+	transform: scale(1.08);
+}
+
+body #content #desc h1 {
+	font-size: clamp(3rem, 5vw, 5.2rem);
+	font-weight: 700;
+	letter-spacing: 0.15rem;
+	text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+body #content #desc p {
+	font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+	line-height: 1.75;
+	color: rgba(255, 255, 255, 0.92);
+	max-width: 680px;
+}
+
+/* ==================== MAIN SECTION ==================== */
+#content main {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5rem;
+	padding: 6rem 2rem;
+	background-color: var(--warna-keempat);
+}
+
+/* TPTU Logo + Title */
+#content main #logo-ttl {
+	max-width: 1100px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4rem;
+	padding: 3rem;
+	border-radius: 2rem;
+	background-color: var(--warna-keempat);
+	box-shadow: 0 12px 40px rgba(7, 71, 161, 0.08);
+	border: 1px solid rgba(144, 203, 249, 0.45);
+}
+
+#content main #logo-ttl #logo-tptu {
+	flex: 0 0 260px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1.5rem;
+}
+
+#content main #logo-ttl #logo-tptu img {
+	width: 100%;
+	max-width: 240px;
+	animation: putar 16s infinite linear;
+	transform-origin: center;
+	filter: hue-rotate(90deg) drop-shadow(0 6px 18px rgba(65, 167, 245, 0.25));
+}
+
+#content main #logo-ttl #desc-tptu {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.8rem;
+}
+
+#content main #logo-ttl #desc-tptu h1 {
+	font-size: clamp(5rem, 8vw, 9.5rem);
+	font-weight: 800;
+	letter-spacing: 1.2rem;
+	color: var(--warna-kelima);
+	line-height: 1;
+}
+
+#content main #logo-ttl #desc-tptu h3 {
+	font-weight: 500;
+	font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+	color: var(--warna-pertama);
+}
+
+@keyframes putar {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ==================== STATS COUNTER ==================== */
+#content main #jumlah {
+	max-width: 1100px;
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr auto 1fr;
+	align-items: center;
+	gap: 2rem;
+	padding: 2.5rem 3rem;
+	border-radius: 1.8rem;
+	background: linear-gradient(135deg, rgba(144, 203, 249, 0.14) 0%, rgba(65, 167, 245, 0.06) 100%);
+	border: 1px solid var(--warna-ketiga);
+}
+
+#content main #jumlah hr {
+	width: 1px;
+	height: 70px;
+	border: none;
+	background-color: var(--warna-ketiga);
+}
+
+#content main #jumlah .header-j {
+	padding: 1.8rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.8rem;
+	border-radius: 1.2rem;
+	transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#content main #jumlah .header-j:hover {
+	transform: translateY(-4px);
+	background-color: rgba(255, 255, 255, 0.85);
+}
+
+#content main #jumlah .header-j .header-h {
+	font-size: 1.7rem;
+	font-weight: 600;
+	color: var(--warna-pertama);
+	text-transform: uppercase;
+	letter-spacing: 0.1rem;
+}
+
+#content main #jumlah .header-j .header-in {
+	font-size: 4.2rem;
+	font-weight: 800;
+	color: var(--warna-kelima);
+	border-top: 2px solid var(--warna-ketiga);
+	padding-top: 0.8rem;
+	width: 100%;
+	text-align: center;
+}
+
+/* ==================== DESCRIPTION ==================== */
+#content main #des-tptu {
+	max-width: 960px;
+	width: 100%;
+	padding: 3rem 3.5rem;
+	border-radius: 1.6rem;
+	background-color: var(--warna-keempat);
+	border-left: 5px solid var(--warna-pertama);
+	box-shadow: 0 8px 30px rgba(7, 71, 161, 0.07);
+	text-align: center;
+}
+
+#content main #des-tptu h4 {
+	font-size: 1.65rem;
+	font-weight: 400;
+	line-height: 1.85;
+	color: #334155;
+}
+
+/* ==================== APA YANG DIPELAJARI ==================== */
+#content main #hal {
+	max-width: 1200px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3rem;
+}
+
+#content main #hal #judul-hal h1,
+#content main #hal2 #judul-hal2 h1,
+main #hal3 > h1,
+main #hal4 #heading-hal h1 {
+	font-size: clamp(2.6rem, 4vw, 4rem);
+	font-weight: 700;
+	color: var(--warna-kelima);
+	text-align: center;
+	position: relative;
+	padding-bottom: 1.2rem;
+}
+
+#content main #hal #judul-hal h1::after,
+#content main #hal2 #judul-hal2 h1::after,
+main #hal3 > h1::after,
+main #hal4 #heading-hal h1::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 80px;
+	height: 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--warna-pertama), var(--warna-kelima));
+}
+
+#content main #tugas-tptu {
+	width: 100%;
+	padding: 2rem 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 3.5rem 2.5rem;
+}
+
+#content main #tugas-tptu section {
+	border: 1.5px solid var(--warna-ketiga);
+	display: flex;
+	position: relative;
+	flex-direction: column;
+	align-items: center;
+	border-radius: 1.6rem;
+	text-align: center;
+	padding: 5rem 2.6rem 3rem;
+	gap: 1.4rem;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 0.35s ease,
+		color 0.35s ease,
+		box-shadow 0.35s ease,
+		border-color 0.35s ease;
+	background-color: var(--warna-keempat);
+	box-shadow: 0 8px 24px rgba(7, 71, 161, 0.06);
+}
+
+#content main #tugas-tptu section:hover {
+	transform: translateY(-10px);
+	background-color: var(--warna-pertama);
+	color: var(--warna-keempat);
+	border-color: var(--warna-pertama);
+	box-shadow: 0 18px 36px rgba(65, 167, 245, 0.32);
+	z-index: 2;
+}
+
+#content main #tugas-tptu section .number-t {
+	position: absolute;
+	top: -2.2rem;
+	left: 50%;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	font-size: 1.8rem;
+	font-weight: 700;
+	width: 4.6rem;
+	height: 4.6rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--warna-kelima);
+	color: var(--warna-keempat);
+	box-shadow: 0 6px 14px rgba(7, 71, 161, 0.28);
+	transition: transform 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+#content main #tugas-tptu section:hover .number-t {
+	background-color: var(--warna-keempat);
+	color: var(--warna-kelima);
+	transform: translateX(-50%) scale(1.1);
+}
+
+#content main #tugas-tptu section .icn-t {
+	font-size: 5.5rem;
+	color: var(--warna-pertama);
+	transition: transform 0.35s ease, color 0.35s ease;
+}
+
+#content main #tugas-tptu section:hover .icn-t {
+	color: var(--warna-keempat);
+	transform: scale(1.12) rotate(5deg);
+}
+
+#content main #tugas-tptu section .title-t {
+	font-size: 1.65rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+#content main #tugas-tptu section .desc-t {
+	font-size: 1.35rem;
+	line-height: 1.65;
+	opacity: 0.88;
+}
+
+/* ==================== PEKERJAAN ==================== */
+#content main #hal2 {
+	max-width: 1200px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 3.5rem;
+	align-items: center;
+}
+
+#content main #hal2 #pekerjaan {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+}
+
+#pekerjaan .pekerjaan-kn,
+#pekerjaan .pekerjaan-kr {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: stretch;
+	border: 1.5px solid var(--warna-ketiga);
+	border-radius: 1.8rem;
+	overflow: hidden;
+	background-color: var(--warna-keempat);
+	box-shadow: 0 10px 30px rgba(7, 71, 161, 0.08);
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.35s ease,
+		border-color 0.35s ease;
+}
+
+#pekerjaan .pekerjaan-kn:hover,
+#pekerjaan .pekerjaan-kr:hover {
+	transform: translateY(-6px);
+	border-color: var(--warna-pertama);
+	box-shadow: 0 18px 40px rgba(65, 167, 245, 0.22);
+}
+
+#pekerjaan .ss-kn {
+	display: flex;
+	padding: 0;
+	overflow: hidden;
+}
+
+#pekerjaan .ss-kr {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1.5rem;
+	padding: 4.5rem;
+}
+
+#pekerjaan .ss-kr .ttl-pkrj h1 {
+	font-size: clamp(2.4rem, 3.2vw, 3.4rem);
+	font-weight: 700;
+	color: var(--warna-kelima);
+}
+
+#pekerjaan .ss-kr .desc-pkrj p {
+	font-size: 1.5rem;
+	line-height: 1.8;
+	color: #334155;
+}
+
+#pekerjaan .foto-pkrj {
+	width: 100%;
+	height: 100%;
+	min-height: 300px;
+	overflow: hidden;
+}
+
+#pekerjaan .foto-pkrj img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#pekerjaan .pekerjaan-kn:hover .foto-pkrj img,
+#pekerjaan .pekerjaan-kr:hover .foto-pkrj img {
+	transform: scale(1.07);
+}
+
+/* ==================== GALERI ==================== */
+main #hal3 {
+	max-width: 1200px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3rem;
+}
+
+main #foto-hal-tptu {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.8rem;
+}
+
+main #foto-hal-tptu section {
+	aspect-ratio: 4 / 3;
+	border-radius: 1.4rem;
+	overflow: hidden;
+	box-shadow: 0 8px 20px rgba(7, 71, 161, 0.1);
+	transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.4s ease;
+}
+
+main #foto-hal-tptu section img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: grayscale(35%);
+	transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+main #foto-hal-tptu section:hover {
+	transform: translateY(-6px) scale(1.02);
+	box-shadow: 0 16px 32px rgba(65, 167, 245, 0.32);
+	z-index: 2;
+}
+
+main #foto-hal-tptu section:hover img {
+	filter: grayscale(0%);
+	transform: scale(1.08);
+}
+
+/* ==================== KELAS LINKS ==================== */
+main #hal4 {
+	max-width: 1200px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+	padding-bottom: 2rem;
+}
+
+main #hal4 #wrapper-hal4 {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2.5rem;
+}
+
+main #hal4 .wrapper-kelas {
+	position: relative;
+	display: flex;
+	text-decoration: none;
+	color: var(--warna-kelima);
+	justify-content: center;
+	align-items: center;
+	padding: 3.5rem 2rem;
+	border-radius: 1.6rem;
+	border: 2px solid var(--warna-kelima);
+	background-color: var(--warna-keempat);
+	overflow: hidden;
+	box-shadow: 0 8px 22px rgba(7, 71, 161, 0.08);
+	transition: color 0.4s ease, transform 0.35s ease, box-shadow 0.35s ease;
+	z-index: 1;
+}
+
+main #hal4 .wrapper-kelas div {
+	transform: scale(0);
+	z-index: -1;
+	position: absolute;
+	width: 50rem;
+	height: 50rem;
+	border-radius: 50%;
+	background-color: var(--warna-kelima);
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main #hal4 .wrapper-kelas:hover {
+	color: var(--warna-keempat);
+	transform: translateY(-6px);
+	box-shadow: 0 16px 32px rgba(7, 71, 161, 0.25);
+}
+
+main #hal4 .wrapper-kelas:hover div {
+	transform: scale(1.2);
+}
+
+main #hal4 .wrapper-kelas section h1 {
+	font-size: 3.4rem;
+	font-weight: 700;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 960px) {
+	#content main #logo-ttl {
+		flex-direction: column;
+		text-align: center;
+		gap: 2rem;
+	}
+
+	#content main #logo-ttl #desc-tptu {
+		align-items: center;
+	}
+
+	#content main #tugas-tptu {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	#pekerjaan .pekerjaan-kn,
+	#pekerjaan .pekerjaan-kr {
+		grid-template-columns: 1fr;
+	}
+
+	#pekerjaan .pekerjaan-kr .ss-kn {
+		order: -1;
+	}
+
+	#pekerjaan .ss-kr {
+		padding: 3rem;
+	}
+
+	main #foto-hal-tptu {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	#content main #jumlah {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	#content main #jumlah hr {
+		width: 60%;
+		height: 1px;
+	}
+
+	#content main #tugas-tptu,
+	main #foto-hal-tptu,
+	main #hal4 #wrapper-hal4 {
+		grid-template-columns: 1fr;
+	}
+}
